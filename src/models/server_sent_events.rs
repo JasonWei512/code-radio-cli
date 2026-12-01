@@ -14,7 +14,7 @@ pub struct Pub<TData> {
     pub offset: i64,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Np {
     pub np: CodeRadioMessage,
 }

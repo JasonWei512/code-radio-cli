@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-#[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CodeRadioMessage {
     pub station: Station,
     pub listeners: Listeners,
@@ -67,13 +67,13 @@ pub struct Live {
     pub broadcast_start: Value,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct NowPlaying {
     pub elapsed: i64,
     pub remaining: i64,
     pub sh_id: i64,
     pub played_at: i64,
-    pub duration: i64,
+    pub duration: f64,
     pub playlist: String,
     pub streamer: String,
     pub is_request: bool,
@@ -93,20 +93,20 @@ pub struct Song {
     pub custom_fields: Vec<Value>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PlayingNext {
     pub cued_at: i64,
-    pub duration: i64,
+    pub duration: f64,
     pub playlist: String,
     pub is_request: bool,
     pub song: Song,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SongHistory {
     pub sh_id: i64,
     pub played_at: i64,
-    pub duration: i64,
+    pub duration: f64,
     pub playlist: String,
     pub streamer: String,
     pub is_request: bool,

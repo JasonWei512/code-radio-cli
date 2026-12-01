@@ -171,7 +171,7 @@ fn update_song_info_on_screen(message: CodeRadioMessage, last_song_id: &mut Stri
     let song = message.now_playing.song;
 
     let elapsed_seconds = message.now_playing.elapsed;
-    let total_seconds = message.now_playing.duration; // Note: This may be 0
+    let total_seconds = message.now_playing.duration; // Note: This may be 0.0
 
     let progress_bar_preffix =
         get_progress_bar_prefix(PLAYER.lock().unwrap().as_ref().map(Player::volume));
@@ -194,8 +194,8 @@ fn update_song_info_on_screen(message: CodeRadioMessage, last_song_id: &mut Stri
         println!("{}     {}", "Artist:".bright_green(), song.artist);
         println!("{}      {}", "Album:".bright_green(), song.album);
 
-        let progress_bar_len = if total_seconds > 0 {
-            total_seconds as u64
+        let progress_bar_len = if total_seconds > 0.0 {
+            total_seconds.round() as u64
         } else {
             u64::MAX
         };
