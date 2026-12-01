@@ -1,12 +1,11 @@
 [package]
 name = "code-radio-cli"
 description = "A command line music radio client for https://coderadio.freecodecamp.org"
-version = "1.0.6"
+version = "1.0.7"
 authors = ["Jason Wei"]
 edition = "2021"
 readme = "README.md"
 
-homepage = "https://github.com/JasonWei512/code-radio-cli"
 repository = "https://github.com/JasonWei512/code-radio-cli"
 
 keywords = ["cli", "music", "freecodecamp", "code-radio"]
